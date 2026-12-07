@@ -1,0 +1,1 @@
+import{o as s,g as t}from"./site-BMhtQehy.js";const e={mission:"mission/mission-v2.tsx",...Object.fromEntries(t.studies.map(o=>[o.slug,o.view]))},r=o=>s()?`/work/${o}`:`?contributor=andreas&prototype=portfolio-case-study&view=${encodeURIComponent(e[o])}`;export{r as s};

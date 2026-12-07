@@ -1,0 +1,1 @@
+import{r as d}from"./glyphs-CdgH-4HG.js";import{j as i}from"./proxy-DkyvMO3-.js";function u({node:t,attrs:n,animated:e,children:r}){let o=i[t.tag]??i.path,{initial:m,animate:a,transition:s,exit:l,variants:c}=t.motion??{};return d.createElement(o,{...n,...e?{initial:m,animate:a,transition:s,exit:l,variants:c}:{initial:!1,animate:a}},r)}export{u as default};

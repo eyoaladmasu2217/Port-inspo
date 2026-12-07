@@ -1,0 +1,9 @@
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
+Allow: /api/pass-image
+Disallow: /studio
+Disallow: /api/
+Disallow: /contributors/
+
+Sitemap: https://andreas.vision/sitemap.xml
