@@ -52,14 +52,11 @@ export function Cursor() {
 
   return (
     <div
-      className="cursor"
+      className={`cursor${hovering ? " is-hover" : ""}`}
       aria-hidden="true"
       style={{ opacity: visible ? 1 : 0 }}
     >
-      <motion.div
-        className={`cursor-ring${hovering ? " is-active" : ""}`}
-        style={{ x: ringX, y: ringY }}
-      />
+      <motion.div className="cursor-ring" style={{ x: ringX, y: ringY }} />
       <motion.div className="cursor-dot" style={{ x: dotX, y: dotY }} />
     </div>
   );

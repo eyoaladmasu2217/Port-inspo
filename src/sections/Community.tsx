@@ -25,6 +25,7 @@ export function Community() {
   const moved = useRef(0);
   const justDragged = useRef(false);
   const pointerId = useRef<number | null>(null);
+  const downIndex = useRef<number | null>(null);
   const last = useRef({ x: 0, y: 0 });
   const hovering = useRef(false);
   const size = useRef({ w: 0, h: 0 });
@@ -110,6 +111,12 @@ export function Community() {
     moved.current = 0;
     justDragged.current = false;
     pointerId.current = e.pointerId;
+    downIndex.current = null;
+    const target = e.target as HTMLElement;
+    const card = target.closest<HTMLElement>(".globe-card");
+    if (card && card.dataset.index != null) {
+      downIndex.current = Number(card.dataset.index);
+    }
     last.current = { x: e.clientX, y: e.clientY };
     stageRef.current?.setPointerCapture(e.pointerId);
     stageRef.current?.setAttribute("data-dragging", "true");
@@ -138,6 +145,15 @@ export function Community() {
     dragging.current = false;
     pointerId.current = null;
     stageRef.current?.removeAttribute("data-dragging");
+  };
+
+  const onPointerUp = () => {
+    const idx = downIndex.current;
+    const openIdx = !justDragged.current ? idx : null;
+    endDrag();
+    downIndex.current = null;
+    justDragged.current = false;
+    if (openIdx !== null) setSelected(openIdx);
   };
 
   const onKeyDown = (e: React.KeyboardEvent) => {
@@ -200,7 +216,7 @@ export function Community() {
         aria-label="Community photo globe. Drag or use the arrow keys to turn it, and choose a photo to open it."
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
-        onPointerUp={endDrag}
+        onPointerUp={onPointerUp}
         onPointerCancel={endDrag}
         onPointerEnter={() => (hovering.current = true)}
         onPointerLeave={() => (hovering.current = false)}
@@ -238,6 +254,7 @@ export function Community() {
               cardRefs.current[i] = el;
             }}
             className="globe-card"
+            data-index={i}
             aria-label={`Open ${card.caption}`}
             onClick={() => open(i)}
             onPointerMove={tilt}
@@ -270,10 +287,12 @@ export function Community() {
               exit={{ opacity: 0, scale: 0.94, y: 10 }}
               transition={{ duration: 0.5, ease: [0.23, 1, 0.32, 1] }}
             >
-              <span
-                className="fill"
-                style={{ background: fills[active.fill] }}
-              />
+              <div className="lb-media">
+                <span
+                  className="fill"
+                  style={{ background: fills[active.fill] }}
+                />
+              </div>
               <button
                 type="button"
                 className="lb-close"

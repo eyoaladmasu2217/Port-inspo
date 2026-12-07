@@ -521,6 +521,8 @@ ul, ol {
 .hero-title .word {
   display: inline-block;
   overflow: hidden;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
 }
 
 .hero-title .word > span {
@@ -1100,10 +1102,17 @@ ul, ol {
   position: relative;
   width: min(88vw, 560px);
   border-radius: 20px;
-  overflow: hidden;
+  overflow: visible;
   aspect-ratio: 0.78;
   box-shadow: 0 40px 120px rgba(20, 20, 15, 0.3);
   border: 1px solid color-mix(in srgb, var(--b100) 8%, transparent);
+}
+
+.lb-media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
 }
 
 .lb-caption {
